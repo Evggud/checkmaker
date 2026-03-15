@@ -5,8 +5,8 @@
     <title>Счёт {{ invoice_id }}</title>
     <style>
         @font-face {
-            font-family: "Lobster";
-            src: url("{{ font_url }}") format("truetype");
+            font-family: "{{ font_family }}";
+            src: url("{{ font_url }}") format("{{ font_format }}");
         }
 
         html, body {
@@ -15,7 +15,7 @@
         }
 
         body {
-            font-family: "Lobster", sans-serif;
+            font-family: "{{ font_family }}", sans-serif;
             font-size: 12px;
             color: #222;
             padding: 20px;

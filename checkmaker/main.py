@@ -14,10 +14,22 @@ def _get_project_root() -> Path:
     return Path(__file__).resolve().parents[1]
 
 
+def _scan_fonts(fonts_dir: Path) -> List[Path]:
+    """Возвращает список путей к файлам шрифтов (.ttf, .otf) в папке fonts."""
+    if not fonts_dir.is_dir():
+        return []
+    result: List[Path] = []
+    for p in fonts_dir.iterdir():
+        if p.is_file() and p.suffix.lower() in (".ttf", ".otf"):
+            result.append(p)
+    return sorted(result, key=lambda x: x.name)
+
+
 def main() -> None:
     project_root = _get_project_root()
     data_dir = project_root / "data"
     templates_dir = project_root / "templates"
+    fonts_dir = project_root / "fonts"
     output_dir = project_root / "output"
 
     print("=== Генератор чеков (PDF) ===")
@@ -90,6 +102,23 @@ def main() -> None:
             return
         template_path = next(t for t in templates if t.name == selected_template_name)
 
+    # 4. Выбор шрифта
+    font_files = _scan_fonts(fonts_dir)
+    if not font_files:
+        print("\nОшибка: в папке fonts нет файлов шрифтов (.ttf, .otf).")
+        return
+    if len(font_files) == 1:
+        selected_font_path = font_files[0]
+        print(f"\nБудет использован шрифт: {selected_font_path.name}")
+    else:
+        font_options = [f.name for f in font_files]
+        print("\nВыберите шрифт:")
+        selected_font_name = select_option(font_options, prompt="Шрифт:")
+        if selected_font_name is None:
+            print("Отмена. Программа завершена.")
+            return
+        selected_font_path = next(f for f in font_files if f.name == selected_font_name)
+
     # Расчёт итоговой суммы счёта (total)
     items = record.get("items")
     if not isinstance(items, list):
@@ -110,12 +139,16 @@ def main() -> None:
     # Поддержка и client (JSON), и customer_name (CSV) для вывода в шаблоне
     customer_name = record.get("customer_name") or record.get("client") or ""
     # Абсолютный file:// URL шрифта — WeasyPrint на Windows не находит шрифты по относительному пути
-    font_url = (project_root / "fonts" / "Lobster-Regular.ttf").resolve().as_uri()
+    font_url = selected_font_path.resolve().as_uri()
+    font_family = selected_font_path.stem  # имя без расширения для font-family в CSS
+    font_format = "opentype" if selected_font_path.suffix.lower() == ".otf" else "truetype"
     context = {
         **record,
         "total": invoice_total,
         "customer_name": customer_name,
         "font_url": font_url,
+        "font_family": font_family,
+        "font_format": font_format,
     }
 
     # 4. Рендеринг HTML
