@@ -23,8 +23,10 @@ def html_to_pdf(html: str, output_path: Path, base_dir: Path | None = None) -> N
     except OSError as e:
         raise PDFGeneratorError(f"Не удалось создать директорию для PDF: {output_path.parent}") from e
 
-    # Базовый путь нужен WeasyPrint, чтобы корректно найти шрифт DejaVuSans.ttf
-    base_url = str(base_dir or output_path.parent.resolve())
+    # Базовый путь нужен WeasyPrint для относительных URL (шрифты, картинки).
+    # На Windows нужен file:// URL, иначе пути вроде fonts/DejaVuSans.ttf не находятся.
+    base_path = base_dir or output_path.parent
+    base_url = Path(base_path).resolve().as_uri()
 
     try:
         HTML(string=html, base_url=base_url).write_pdf(str(output_path))

@@ -109,7 +109,14 @@ def main() -> None:
         invoice_total += qty * price
     # Поддержка и client (JSON), и customer_name (CSV) для вывода в шаблоне
     customer_name = record.get("customer_name") or record.get("client") or ""
-    context = {**record, "total": invoice_total, "customer_name": customer_name}
+    # Абсолютный file:// URL шрифта — WeasyPrint на Windows не находит шрифты по относительному пути
+    font_url = (project_root / "fonts" / "Lobster-Regular.ttf").resolve().as_uri()
+    context = {
+        **record,
+        "total": invoice_total,
+        "customer_name": customer_name,
+        "font_url": font_url,
+    }
 
     # 4. Рендеринг HTML
     try:
