@@ -1,0 +1,2 @@
+[console_scripts]
+checkmaker = checkmaker.cli:cli

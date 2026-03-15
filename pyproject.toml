@@ -1,0 +1,14 @@
+[project]
+name = "checkmaker"
+version = "0.1.0"
+description = "CLI генератор PDF счетов"
+dependencies = [
+    "jinja2",
+    "weasyprint"
+]
+
+[project.scripts]
+checkmaker = "checkmaker.cli:cli"
+
+[tool.setuptools]
+packages = ["checkmaker"]

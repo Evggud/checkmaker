@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Счёт {{ invoice_id }}</title>
+    <style>
+        @font-face {
+            font-family: "DejaVu Sans";
+            src: url("fonts/DejaVuSans.ttf") format("truetype");
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "DejaVu Sans", sans-serif;
+            font-size: 12px;
+            color: #222;
+            padding: 20px;
+        }
+
+        .invoice-container {
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            margin: 0 0 5px 0;
+            font-size: 20px;
+        }
+
+        .meta {
+            margin-bottom: 20px;
+        }
+
+        .meta div {
+            margin: 2px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        th, td {
+            border: 1px solid #444;
+            padding: 6px 4px;
+            text-align: center;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+        }
+
+        .total {
+            margin-top: 15px;
+            text-align: right;
+            font-size: 14px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div class="invoice-container">
+    <div class="header">
+        <h1>Счёт № {{ invoice_id }}</h1>
+    </div>
+
+    <div class="meta">
+        <div><strong>Клиент:</strong> {{ customer_name }}</div>
+        <div><strong>Дата:</strong> {{ date }}</div>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th style="width: 10%;">№</th>
+            <th style="width: 50%;">Товар</th>
+            <th style="width: 20%;">Кол-во</th>
+            <th style="width: 20%;">Цена</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for item in items %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ item.name }}</td>
+                <td>{{ item.qty }}</td>
+                <td>{{ item.price }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="total">
+        Итого: {{ total }}
+    </div>
+</div>
+</body>
+</html>
+

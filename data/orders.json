@@ -1,0 +1,24 @@
+{
+  "invoices": [
+    {
+      "invoice_id": "INV003",
+      "customer_name": "ООО \"Вектор\"",
+      "date": "2026-03-12",
+      "items": [
+        { "name": "Услуга 1", "qty": 1, "price": 1000.0 },
+        { "name": "Услуга 2", "qty": 2, "price": 750.0 }
+      ],
+      "total": 2500.0
+    },
+    {
+      "invoice_id": "INV004",
+      "customer_name": "ЗАО \"Тест\"",
+      "date": "2026-03-13",
+      "items": [
+        { "name": "Подписка на сервис", "qty": 12, "price": 199.0 }
+      ],
+      "total": 2388.0
+    }
+  ]
+}
+
